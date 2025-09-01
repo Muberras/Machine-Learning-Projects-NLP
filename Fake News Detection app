@@ -1,0 +1,17 @@
+import streamlit as st
+import pandas as pd
+import joblib
+
+model = joblib.load("logistic_regression_model.joblib") if False else joblib.load("linear_svm_model.joblib")
+vectorizer = joblib.load("tfidf_vectorizer.joblib")
+
+st.title("📰 Fake News Detector")
+
+title = st.text_input("Title")
+text = st.text_area("Text")
+
+if st.button("Predict"):
+    merged = ((title or "") + "\n\n" + (text or "")).strip()
+    X_inp = vectorizer.transform([merged])
+    pred = model.predict(X_inp)[0]
+    st.write(f"Prediction: {pred}")
